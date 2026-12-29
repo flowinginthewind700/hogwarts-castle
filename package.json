@@ -1,0 +1,13 @@
+{
+  "name": "hogwarts-castle",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "capture": "node tools/fetch-origin.mjs",
+    "dev": "node serve.mjs site 5175 /hogwarts-castle/",
+    "build": "node build.mjs",
+    "preview": "node serve.mjs dist 4175 /hogwarts-castle/"
+  }
+}

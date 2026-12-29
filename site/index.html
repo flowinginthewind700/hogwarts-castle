@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a22">
+<title>Hogwarts Castle - AI Academy</title>
+<meta name="description" content="Fly around a detailed 3D Hogwarts, walk into the Great Hall and change the time of day.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>.back{display:inline-block;margin-top:14px;padding:9px 14px;border:1px solid #e2d6b559;border-radius:30px;background:#101a24b8;color:#fffaea;font:500 13px/1.2 system-ui,sans-serif;text-decoration:none;text-shadow:none;pointer-events:auto}.back:focus-visible{outline:2px solid #e2d6b5;outline-offset:2px}</style>
+</head>
+<body>
+<svg aria-hidden="true" id="symbols" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5V5m0 14v3.5M1.5 12H5m14 0h3.5M4.4 4.4l2.5 2.5m10.2 10.2 2.5 2.5M4.4 19.6l2.5-2.5M17.1 6.9l2.5-2.5"/></symbol>
+ <symbol id="sunset" viewBox="0 0 24 24"><path d="M2 16h20m-17 4h14M7 16a5 5 0 1 1 10 0M12 3v4m-8-.5 2.5 2.7M20 6.5l-2.5 2.7M2 12l2 .5M22 12l-2 .5"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 15.4A9 9 0 0 1 8.6 3.3a9 9 0 1 0 12.1 12.1ZM17.5 3v6m-3-3h6m-8 3v3M11 10.5h3"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M9 21H3v-6m18 0v6h-6"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M3.6 11a8.5 8.5 0 1 1 2 6.5M3 4.7v6.7h6.4"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.1"/><path d="M10.7 10.5H12V17m-1.5 0h3M12 6.9v.5"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="M2.5 5.8 9 3l6 3 6.5-2.8v15L15 21l-6-3-6.5 2.8ZM9 3v15m6-12v15"/></symbol>
+ <symbol id="cut" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V19M3.6 12l3.9-2.2 9 5.1 4.1-2.2"/></symbol>
+ <symbol id="left" viewBox="0 0 24 24"><path d="m15.5 4-8 8 8 8"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="m8.5 4 8 8-8 8"/></symbol>
+ <symbol id="doorway" viewBox="0 0 24 24"><path d="M4 21V10c0-3 3.6-6 8-8 4.4 2 8 5 8 8v11M2 21h20M8 21V10c0-1.7 1.6-3.2 4-4.6 2.4 1.4 4 2.9 4 4.6v11M12 5.4V21"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</defs>
+</svg>
+<main id="stage" aria-label="Interactive model of Hogwarts Castle"></main>
+<div id="ui">
+<div id="notice" class="panel" role="status" hidden></div>
+<header><h1>Hogwarts</h1><div class="ornament"><i></i>Castle<i></i></div>
+ <a class="back" href="/ai-games#hogwarts-castle-title">← Experiments</a>
+ <script>if(new URLSearchParams(location.search).has('gallery'))document.querySelector('.back').remove()</script>
+</header>
+<div id="tools" class="panel">
+ <button id="light" title="Time of day (L)" aria-label="Time of day" aria-expanded="false"><svg><use href="#sunset"/></svg></button>
+ <button id="section" title="Architectural sections (X)" aria-label="Architectural sections" aria-expanded="false"><svg><use href="#cut"/></svg></button>
+ <button id="reset" title="Reset view (R)" aria-label="Reset view"><svg><use href="#back"/></svg></button>
+ <button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+ <button id="help" title="Image quality, close-ups and controls (?)" aria-label="Image quality, close-ups and controls"><svg><use href="#info"/></svg></button>
+ <div class="panel" id="times" hidden></div>
+ <div class="panel" id="cutmenu" hidden>
+  <button data-section="19">Great Hall section</button>
+  <button data-section="20">Tower section</button>
+  <button data-section="0">Entire castle</button>
+ </div>
+</div>
+<button id="atlas" class="panel" title="Open the castle map (M)"><svg><use href="#map"/></svg><span>Castle map</span></button>
+<footer class="panel">
+ <button id="prev" aria-label="Previous view"><svg><use href="#left"/></svg></button>
+ <button id="views" title="Choose a viewpoint" aria-expanded="false"><b id="count"></b><span></span><svg viewBox="0 0 16 16"><path d="m3 10 5-5 5 5"/></svg></button>
+ <button id="next" aria-label="Next view"><svg><use href="#right"/></svg></button>
+ <button id="passage" class="panel" hidden></button>
+ <div id="slice" class="panel" hidden>Section depth<input id="depth" aria-label="Section depth" type="range" min="0" max="1000" step="1"><button id="leave" type="button" title="Exit section" aria-label="Exit section"><svg><use href="#x"/></svg></button></div>
+ <nav class="panel" aria-label="Viewpoints" hidden></nav>
+</footer>
+<div id="bearing" title="North">
+ <svg viewBox="-40 -40 80 80"><circle r="27" stroke-dasharray="1 6.06858"/><circle r="24"/><path d="M-32 0h16M32 0H16M0 32V16"/><path d="M0-23 5 7 0 3-5 7Z" fill="currentColor"/><path d="M0 3v15M-2 0h4"/><text x="0" y="-30" text-anchor="middle">N</text></svg>
+</div>
+</div>
+<dialog id="plan">
+ <div class="cap"><h2>Castle map</h2><button id="save" aria-label="Save architectural sheet" title="Save the plan, elevation and Great Hall section as a PNG"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg><span>Save drawing</span></button><button class="close" aria-label="Close map"><svg><use href="#x"/></svg></button></div>
+ <div id="sheet"><canvas width="2280" height="1455"></canvas><div id="pins"></div></div>
+ <div id="index"></div>
+</dialog>
+<dialog id="guide">
+ <div class="cap"><h2>Explore Hogwarts</h2><button class="close" aria-label="Close guide"><svg><use href="#x"/></svg></button></div>
+ <h3>Close-ups</h3>
+ <div id="details"></div>
+ <h3 id="quality-label">Image quality</h3>
+ <div id="quality" role="group" aria-labelledby="quality-label">
+  <button data-quality="fast">Fast</button>
+  <button data-quality="native">Native</button>
+  <button data-quality="full">Full detail</button>
+ </div>
+ <div id="quality-note" aria-live="polite"></div>
+ <dl>
+  <dt>Orbit</dt><dd>Drag with one finger or the mouse</dd>
+  <dt>Zoom</dt><dd>Scroll or pinch</dd>
+  <dt>Focus</dt><dd>Double-click a detail</dd>
+  <dt>Pan</dt><dd>Right-drag or use two fingers</dd>
+  <dt>Tour</dt><dd>Tap → for the next numbered view or ← to go back. The tour ends after the two sections. Press R to restart.</dd>
+  <dt>Shortcuts</dt><dd>M opens the map. The doorway button takes a separate route. Drag, scroll or press Escape to stop a flight.</dd>
+  <dt>Drawing</dt><dd>Open the map and choose Save drawing for the plan, lake elevation and Great Hall section.</dd>
+  <dt>Sections</dt><dd>Press X to cycle cutaways. Slide to change the depth.</dd>
+  <dt>Lighting</dt><dd>L cycles through three times of day</dd>
+  <dt>Walk</dt><dd>V starts on the viaduct. Use WASD to move, Shift to go faster and Q/E for height. Drag to look around and scroll to zoom.</dd>
+  <dt>Interiors</dt><dd>G enters the Great Hall. O opens the observatory and T enters the stairwell.</dd>
+  <dt>Reset</dt><dd>R returns to the lake</dd>
+  <dt>Display</dt><dd>F for fullscreen, H to hide controls</dd>
+ </dl>
+ <p>An independent reconstruction based on <a target="_blank" rel="noopener" href="https://nichenderson.wordpress.com/2015/01/26/film-harry-potter-the-deathly-hallows-parts-1-2-london-uk-2008-2010/">Nic Henderson’s production drawings</a> and the <a target="_blank" rel="noopener" href="https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-blueprints/">Deathly Hallows site plan</a>. The staircase follows the earlier films. Studio photographs and <a target="_blank" rel="noopener" href="https://hogwarts4d.home.blog/">Hogwarts 4D</a> informed estimates of heights and architectural details. Materials and skies from <a target="_blank" rel="noopener" href="https://polyhaven.com/">Poly Haven</a>, portraits from the <a target="_blank" rel="noopener" href="https://www.artic.edu/open-access/open-access-images">Art Institute of Chicago</a> and lunar imagery from <a target="_blank" rel="noopener" href="https://science.nasa.gov/svs/cgi-moon-kit/">NASA SVS</a>.</p>
+</dialog>
+<div id="loading" role="status"><div>Hogwarts<div class="ornament"><i></i>Castle<i></i></div></div></div>
+<script>
+function startupProblem(event){
+ const el=document.getElementById('loading')
+ if(!el)return
+ const details=String(event.message||event.reason||'')
+ el.className='error'
+ el.textContent=/webgl|graphics context/i.test(details)
+  ? 'Hogwarts needs WebGL 2. Enable hardware acceleration in your browser, then reload the page.'
+  : 'The castle could not load. Check your connection, then reload the page.'
+}
+addEventListener('error',startupProblem,true)
+addEventListener('unhandledrejection',startupProblem)
+</script>
+<script type="module" src="app.js"></script>
+</body></html>

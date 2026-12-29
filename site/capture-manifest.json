@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "sourceUrl": "https://gptaiacademy.com/experiments/hogwarts-castle/",
+  "capturedAt": "2026-12-29T08:42:35.724Z",
+  "includedFiles": 21,
+  "totalIncludedBytes": 20826995,
+  "records": [
+    {
+      "path": "index.html",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/index.html",
+      "status": 200,
+      "bytes": 8724,
+      "sha256": "369e2ae304aeee80b729c1eeb62046a4b8c22426d271a1ef2e463e2d7dff8ae8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "app.js",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/app.js",
+      "status": 200,
+      "bytes": 750402,
+      "sha256": "995c99286b4978e5020497d87ab4d28b5d0822237c4ff080cd96a0d057abe5c8",
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "style.css",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/style.css",
+      "status": 200,
+      "bytes": 10328,
+      "sha256": "12f84335be352840f3238dfef63ec4647b8446004170744f62103da89701ea4c",
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "path": "assets/Cinzel.woff2",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/Cinzel.woff2",
+      "status": 200,
+      "bytes": 25888,
+      "sha256": "ef95296c778719c3d658a8284d65078100450948851b9114485ada01d9d3d3f8",
+      "contentType": "font/woff2"
+    },
+    {
+      "path": "assets/aerial_rocks_04.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/aerial_rocks_04.jpg",
+      "status": 200,
+      "bytes": 841479,
+      "sha256": "5ac472016a6740bd3c62b1d719bf128e0659022fb35853f4e847737522337ffa",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/aerial_rocks_04_n.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/aerial_rocks_04_n.jpg",
+      "status": 200,
+      "bytes": 1242717,
+      "sha256": "b4fe185783020d81b595397ef3b920475268a4873dc8b6efdd58f4312e07140b",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/belfast_sunset_puresky.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/belfast_sunset_puresky.jpg",
+      "status": 200,
+      "bytes": 749000,
+      "sha256": "9238773a9de0a1de04c0e31f88bfee87d90abf862becbe324266b2a35043da15",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/kloppenheim_03_puresky.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/kloppenheim_03_puresky.jpg",
+      "status": 200,
+      "bytes": 809679,
+      "sha256": "c0aa4f3071fd57dce51e897ac8d47787c203c47fa6bc168374b9d11a1abd1976",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/lroc_color_2k.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/lroc_color_2k.jpg",
+      "status": 200,
+      "bytes": 457942,
+      "sha256": "f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/medieval_wall_02.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/medieval_wall_02.jpg",
+      "status": 200,
+      "bytes": 759153,
+      "sha256": "c3123e0512b784dbfbb000fbe2cd7b5779c4b577ea2f221db6d59f3dbff2fd10",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/medieval_wall_02_n.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/medieval_wall_02_n.jpg",
+      "status": 200,
+      "bytes": 1169034,
+      "sha256": "3da467a4b25408892beda4c5d931feaf0b75a5424376f09a33b6356022a63da9",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/medieval_wood.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/medieval_wood.jpg",
+      "status": 200,
+      "bytes": 747216,
+      "sha256": "66a36635dc3f2db696dbb6939b1d4f86c0b666c898c1b55c6b5d6d9f1896b43e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/medieval_wood_n.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/medieval_wood_n.jpg",
+      "status": 200,
+      "bytes": 2928634,
+      "sha256": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/portrait_gallery.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/portrait_gallery.jpg",
+      "status": 200,
+      "bytes": 1850872,
+      "sha256": "5ac093e42ec24a5032088b9a8bb03811d20bfafe63b66fdbf56a1f3dc60ce64f",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/rock_face_03.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/rock_face_03.jpg",
+      "status": 200,
+      "bytes": 927082,
+      "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/rock_face_03_n.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/rock_face_03_n.jpg",
+      "status": 200,
+      "bytes": 1146788,
+      "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/rocky_terrain_02.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/rocky_terrain_02.jpg",
+      "status": 200,
+      "bytes": 843188,
+      "sha256": "d570c10b1d5302f4fde9e0e94f4cbab0d5e112fc3fe2b3b91c38a98bd3ddaf4b",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/roof_slates_03.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/roof_slates_03.jpg",
+      "status": 200,
+      "bytes": 654296,
+      "sha256": "ad7caff0fae22a67c2429021129840d3d9247ec4370bafadc2c031e1693fe8a9",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/roof_slates_03_n.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/roof_slates_03_n.jpg",
+      "status": 200,
+      "bytes": 788841,
+      "sha256": "0eb010215ea6e2de800adf6cf86fd5fb9e9a24b0d12d1297bb4b8d56b205c87d",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/slate_floor.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/slate_floor.jpg",
+      "status": 200,
+      "bytes": 707276,
+      "sha256": "ca47f5ba941cca29af7c7c16f7c6e7a8ba9dbdeb440e26c7a166d2f3bae9ace5",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/slate_floor_n.jpg",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/assets/slate_floor_n.jpg",
+      "status": 200,
+      "bytes": 3408456,
+      "sha256": "cfa50bd8c911030d5aed7e611f7a07eef51829ccabf1c0a424c2e0fc605a5515",
+      "contentType": "image/jpeg"
+    }
+  ]
+}
